@@ -47,7 +47,7 @@ void UWatermarkingOverlaySubsystem::SetOverlayEnabled(bool bEnabled) const
 	if (CurrentOverlayWidget.IsValid())
 	{
 		CurrentOverlayWidget->SetIsEnabled(bEnabled);
-		CurrentOverlayWidget->SetVisibility(bEnabled ? ESlateVisibility::Visible : ESlateVisibility::Collapsed);
+		CurrentOverlayWidget->SetVisibility(bEnabled ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
 	}
 }
 
