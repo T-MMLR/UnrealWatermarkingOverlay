@@ -8,6 +8,7 @@
 #include "WatermarkingOverlaySettings.h" // UWatermarkingOverlaySettings
 #include "Blueprint/GameViewportSubsystem.h" // UGameViewportSubsystem
 #include "Blueprint/UserWidget.h" // UUserWidget
+#include "WatermarkingOverlayWidgetBase.h"
 
 void UWatermarkingOverlaySubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
@@ -83,7 +84,7 @@ void UWatermarkingOverlaySubsystem::OnGameViewportClientCreated()
 				WidgetSlot.ZOrder = Settings->Settings.OverlayWidgetZOrder;
 				WidgetSlot.bAutoRemoveOnWorldRemoved = false;
 				
-				TObjectPtr<UUserWidget> OverlayWidget{NewObject<UUserWidget>(this->GetGameInstance(), Settings->Settings.OverlayWidgetClass.Get())};
+				TObjectPtr<UWatermarkingOverlayWidgetBase> OverlayWidget{NewObject<UWatermarkingOverlayWidgetBase>(this->GetGameInstance(), Settings->Settings.OverlayWidgetClass.Get())};
 				OverlayWidget->OnNativeDestruct.AddLambda([](UUserWidget*)
 				{
 					UE_LOG(LogTemp, Error, TEXT("DESTROYED OVERLAY WIDGET."));

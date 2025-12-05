@@ -8,7 +8,7 @@
 #include "Engine/DeveloperSettingsBackedByCVars.h"
 #include "WatermarkingOverlaySettings.generated.h"
 
-class UWidget;
+class UWatermarkingOverlayWidgetBase;
 
 UENUM(Flags, BlueprintType, meta=(Bitflags, UseEnumValuesAsMaskValuesInEditor="true"))
 enum class EWatermarkingBuildType : uint8
@@ -38,7 +38,7 @@ public:
 	 * Keep this to None/nullptr to disable the overlay widget.
 	 */
 	UPROPERTY(EditAnywhere)
-	TSubclassOf<UUserWidget> OverlayWidgetClass{nullptr};
+	TSubclassOf<UWatermarkingOverlayWidgetBase> OverlayWidgetClass{nullptr};
 
 	UPROPERTY(EditAnywhere, meta=(ClampMin="0", UIMin="0", EditCondition="OverlayWidgetClass != nullptr", EditConditionHides))
 	int32 OverlayWidgetZOrder{2000};
