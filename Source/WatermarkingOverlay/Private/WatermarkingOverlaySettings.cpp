@@ -3,8 +3,6 @@
 
 #include "WatermarkingOverlaySettings.h"
 
-#include "WatermarkingOverlayWidgetBase.h"
-
 FName UWatermarkingOverlaySettings::GetCategoryName() const
 {
 	return TEXT("Plugins");

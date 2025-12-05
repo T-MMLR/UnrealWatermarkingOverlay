@@ -6,9 +6,9 @@
 #include "WatermarkingOverlayFunctionLibrary.h"
 #include "Engine/DeveloperSettings.h"
 #include "Engine/DeveloperSettingsBackedByCVars.h"
+#include "WatermarkingOverlayWidgetBase.h"
 #include "WatermarkingOverlaySettings.generated.h"
 
-class UWatermarkingOverlayWidgetBase;
 
 UENUM(Flags, BlueprintType, meta=(Bitflags, UseEnumValuesAsMaskValuesInEditor="true"))
 enum class EWatermarkingBuildType : uint8
