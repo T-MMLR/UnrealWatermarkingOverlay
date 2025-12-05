@@ -85,7 +85,7 @@ void UWatermarkingOverlaySubsystem::OnGameViewportClientCreated()
 				WidgetSlot.ZOrder = Settings->Settings.OverlayWidgetZOrder;
 				WidgetSlot.bAutoRemoveOnWorldRemoved = false;
 				
-				TObjectPtr<UWatermarkingOverlayWidgetBase> OverlayWidget{NewObject<UWatermarkingOverlayWidgetBase>(this->GetGameInstance(), Settings->Settings.OverlayWidgetClass.Get())};
+				TObjectPtr<UWatermarkingOverlayWidgetBase> OverlayWidget{NewObject<UWatermarkingOverlayWidgetBase>(this, Settings->Settings.OverlayWidgetClass.Get())};
 				OverlayWidget->OnNativeDestruct.AddLambda([](UUserWidget*)
 				{
 					UE_LOG(LogTemp, Error, TEXT("DESTROYED OVERLAY WIDGET."));
