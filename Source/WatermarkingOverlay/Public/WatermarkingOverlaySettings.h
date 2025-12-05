@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "WatermarkingOverlayFunctionLibrary.h"
 #include "Engine/DeveloperSettings.h"
 #include "WatermarkingOverlaySettings.generated.h"
 
@@ -54,6 +55,12 @@ public:
 
 	UPROPERTY(EditAnywhere)
 	bool bStartsWithOverlayEnabled{true};
+
+	/**
+	 * strftime formatting.
+	 */
+	UPROPERTY(EditAnywhere)
+	FString CurrentDateTimeFormat{UWatermarkingOverlayFunctionLibrary::DEFAULT_DATETIME_FORMAT};
 };
 
 UCLASS(Config=Game, DefaultConfig, meta=(DisplayName="Watermarking Overlay"))

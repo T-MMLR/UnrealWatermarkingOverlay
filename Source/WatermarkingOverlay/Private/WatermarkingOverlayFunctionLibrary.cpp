@@ -215,6 +215,19 @@ bool UWatermarkingOverlayFunctionLibrary::IsOverlayAllowed(uint8 BuildType)
 #endif
 }
 
+FString UWatermarkingOverlayFunctionLibrary::GetCurrentDateTime(bool bLocal)
+{
+	const FDateTime DateTime{bLocal ? FDateTime::Now() : FDateTime::UtcNow()};
+	if (const UWatermarkingOverlaySettings *Settings{GetDefault<UWatermarkingOverlaySettings>()}; Settings && !Settings->Settings.CurrentDateTimeFormat.IsEmpty())
+	{
+		return DateTime.ToFormattedString(*Settings->Settings.CurrentDateTimeFormat);
+	}
+	else
+	{
+		return DateTime.ToFormattedString(*DEFAULT_DATETIME_FORMAT);
+	}
+}
+
 void UWatermarkingOverlayFunctionLibrary::SetOverlayEnabled(const UObject *WorldContextObject, bool bEnabled)
 {
 	if (const UWorld *const World{GEngine->GetWorldFromContextObject(WorldContextObject, EGetWorldErrorMode::LogAndReturnNull)})
