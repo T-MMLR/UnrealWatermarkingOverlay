@@ -1,0 +1,17 @@
+{
+	"RemapUnityFiles": 
+	{
+		"Module.WatermarkingOverlay.cpp.obj": [
+			"WatermarkingOverlay.init.gen.cpp.obj",
+			"WatermarkingOverlaySettings.gen.cpp.obj",
+			"WatermarkingOverlaySubsystem.gen.cpp.obj",
+			"WatermarkingOverlayWidgetBase.gen.cpp.obj",
+			"PerModuleInline.gen.cpp.obj",
+			"WatermarkingOverlay.cpp.obj",
+			"WatermarkingOverlayLogCategories.cpp.obj",
+			"WatermarkingOverlaySettings.cpp.obj",
+			"WatermarkingOverlaySubsystem.cpp.obj",
+			"WatermarkingOverlayWidgetBase.cpp.obj"
+		]
+	}
+}
