@@ -15,6 +15,7 @@ public:
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual void Deinitialize() override;
 	void SetOverlayEnabled(bool bEnabled) const;
+	[[nodiscard]] bool IsOverlayAllowed() const;
 
 private:
 	void OnGameViewportClientCreated();

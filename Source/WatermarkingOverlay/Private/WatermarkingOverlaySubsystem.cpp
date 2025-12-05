@@ -49,13 +49,24 @@ void UWatermarkingOverlaySubsystem::SetOverlayEnabled(bool bEnabled) const
 	}
 }
 
+bool UWatermarkingOverlaySubsystem::IsOverlayAllowed() const
+{
+	// TODO : add CVar
+
+	if (const UWatermarkingOverlaySettings *Settings{GetDefault<UWatermarkingOverlaySettings>()})
+	{
+		return UWatermarkingOverlayFunctionLibrary::IsOverlayAllowedForBuildType(Settings->Settings.AllowedConfigurations);
+	}
+	return false;
+}
+
 void UWatermarkingOverlaySubsystem::OnGameViewportClientCreated()
 {
 	if (UGameViewportSubsystem *GameViewportSubsystem{UGameViewportSubsystem::Get()})
 	{
 		if (const UWatermarkingOverlaySettings *Settings{GetDefault<UWatermarkingOverlaySettings>()})
 		{
-			if (!UWatermarkingOverlayFunctionLibrary::IsOverlayAllowed(Settings->Settings.AllowedConfigurations))
+			if (!IsOverlayAllowed())
 			{
 				return;
 			}

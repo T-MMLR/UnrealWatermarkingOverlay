@@ -68,7 +68,7 @@ public:
 	static FString GetComputerName();
 
 	UFUNCTION(BlueprintCallable)
-	static bool IsOverlayAllowed(uint8 BuildType);
+	static bool IsOverlayAllowedForBuildType(uint8 BuildType);
 
 	UFUNCTION(BlueprintCallable)
 	static FString GetCurrentDateTime(bool bLocal);

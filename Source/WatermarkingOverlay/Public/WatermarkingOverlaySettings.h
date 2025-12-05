@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "WatermarkingOverlayFunctionLibrary.h"
 #include "Engine/DeveloperSettings.h"
+#include "Engine/DeveloperSettingsBackedByCVars.h"
 #include "WatermarkingOverlaySettings.generated.h"
 
 class UWidget;
@@ -12,11 +13,11 @@ class UWidget;
 UENUM(Flags, BlueprintType, meta=(Bitflags, UseEnumValuesAsMaskValuesInEditor="true"))
 enum class EWatermarkingBuildType : uint8
 {
-	Disabled = 0,
+	Disabled = 0 UMETA(Hidden),
 	Editor = 1 << 0,
 	Debug = 1 << 1,
 	DebugGame = 1 << 2,
-	Developement = 1 << 3,
+	Development = 1 << 3,
 	Shipping = 1 << 4,
 	Test = 1 << 5,
 };
@@ -64,7 +65,7 @@ public:
 };
 
 UCLASS(Config=Game, DefaultConfig, meta=(DisplayName="Watermarking Overlay"))
-class WATERMARKINGOVERLAY_API UWatermarkingOverlaySettings : public UDeveloperSettings
+class WATERMARKINGOVERLAY_API UWatermarkingOverlaySettings : public UDeveloperSettingsBackedByCVars
 {
 	GENERATED_BODY()
 

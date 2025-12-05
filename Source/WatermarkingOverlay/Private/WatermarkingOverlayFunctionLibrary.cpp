@@ -186,7 +186,7 @@ FString UWatermarkingOverlayFunctionLibrary::GetComputerName()
 	return FPlatformProcess::ComputerName();
 }
 
-bool UWatermarkingOverlayFunctionLibrary::IsOverlayAllowed(uint8 BuildType)
+bool UWatermarkingOverlayFunctionLibrary::IsOverlayAllowedForBuildType(uint8 BuildType)
 {
 	if (BuildType & static_cast<uint8>(EWatermarkingBuildType::Disabled))
 	{

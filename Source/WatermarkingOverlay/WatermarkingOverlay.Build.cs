@@ -38,7 +38,7 @@ public class WatermarkingOverlay : ModuleRules
 				"Engine",
 				"Slate",
 				"SlateCore",
-				"DeveloperSettings", // UDeveloperSettings
+				"DeveloperSettings", // UDeveloperSettingsBackedByCVars
 				"UMG", // UGameViewportSubsystem, UWidget
 				"EngineSettings",
 				// ... add private dependencies that you statically link with here ...	
