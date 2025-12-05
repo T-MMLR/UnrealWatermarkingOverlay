@@ -6,6 +6,8 @@
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "WatermarkingOverlaySubsystem.generated.h"
 
+class UWatermarkingOverlayWidgetBase;
+
 UCLASS()
 class WATERMARKINGOVERLAY_API UWatermarkingOverlaySubsystem : public UGameInstanceSubsystem
 {
@@ -22,5 +24,5 @@ private:
 
 private:
 	FDelegateHandle OnViewportCreatedHandle;
-	TWeakObjectPtr<UUserWidget> CurrentOverlayWidget{nullptr};
+	TWeakObjectPtr<UWatermarkingOverlayWidgetBase> CurrentOverlayWidget{nullptr};
 };
