@@ -8,6 +8,7 @@
 #include "WatermarkingOverlaySettings.h" // UWatermarkingOverlaySettings
 #include "Blueprint/GameViewportSubsystem.h" // UGameViewportSubsystem
 #include "Blueprint/UserWidget.h" // UUserWidget
+#include "Engine/GameViewportClient.h" // UGameViewportClient
 #include "WatermarkingOverlayWidgetBase.h"
 
 void UWatermarkingOverlaySubsystem::Initialize(FSubsystemCollectionBase& Collection)

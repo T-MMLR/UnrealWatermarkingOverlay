@@ -8,6 +8,8 @@
 #include "WatermarkingOverlaySettings.h"
 #include "WatermarkingOverlaySubsystem.h"
 #include "Modules/BuildVersion.h" // FBuildVersion
+#include "Engine.h" // GEngine
+#include "Engine/GameInstance.h" // UGameInstance
 #include "Misc/App.h" // FApp
 
 FString UWatermarkingOverlayFunctionLibrary::GetProjectName()
