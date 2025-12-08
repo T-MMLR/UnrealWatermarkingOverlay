@@ -48,7 +48,7 @@ public:
 	 *
 	 * Can not be updated at runtime.
 	 */
-	UPROPERTY(EditAnywhere, Config, meta=(ClampMin="0", ClampMax=1, UIMin="0", UIMax=1, EditCondition="!OverlayWidgetClass.IsNull()", EditConditionHides))
+	UPROPERTY(EditAnywhere, Config, meta=(ClampMin="0", ClampMax="1", UIMin="0", UIMax="1", EditCondition="!OverlayWidgetClass.IsNull()", EditConditionHides))
 	float OverlayWidgetRenderOpacityOverride{1.0f};
 
 	UPROPERTY(EditAnywhere, Config, meta=(Bitmask, BitmaskEnum="/Script/WatermarkingOverlay.EWatermarkingBuildType"))
