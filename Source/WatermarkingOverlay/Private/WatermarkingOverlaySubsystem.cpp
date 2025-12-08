@@ -88,7 +88,7 @@ void UWatermarkingOverlaySubsystem::OnGameViewportClientCreated()
 				TObjectPtr<UWatermarkingOverlayWidgetBase> OverlayWidget{NewObject<UWatermarkingOverlayWidgetBase>(this, Settings->Settings.OverlayWidgetClass.Get())};
 				OverlayWidget->OnNativeDestruct.AddLambda([](UUserWidget*)
 				{
-					UE_LOG(LogTemp, Error, TEXT("DESTROYED OVERLAY WIDGET."));
+					// Add deinit code here
 				});
 				OverlayWidget->SetRenderOpacity(Settings->Settings.OverlayWidgetRenderOpacityOverride);
 				// Object won't be saved
