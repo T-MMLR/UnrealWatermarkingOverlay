@@ -40,7 +40,7 @@ public:
 	UPROPERTY(EditAnywhere, Config)
 	TSoftClassPtr<UWatermarkingOverlayWidgetBase> OverlayWidgetClass{nullptr};
 
-	UPROPERTY(EditAnywhere, Config, meta=(ClampMin="0", UIMin="0", EditCondition="OverlayWidgetClass != nullptr", EditConditionHides))
+	UPROPERTY(EditAnywhere, Config, meta=(ClampMin="0", UIMin="0", EditCondition="!OverlayWidgetClass.IsNull()", EditConditionHides))
 	int32 OverlayWidgetZOrder{2000};
 
 	/**
