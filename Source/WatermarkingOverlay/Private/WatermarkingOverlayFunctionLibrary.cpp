@@ -206,7 +206,7 @@ bool UWatermarkingOverlayFunctionLibrary::IsOverlayAllowedForBuildType(uint8 Bui
 	case EBuildConfiguration::DebugGame:
 		return BuildType & static_cast<uint8>(EWatermarkingBuildType::DebugGame);
 	case EBuildConfiguration::Development:
-		return BuildType & static_cast<uint8>(EWatermarkingBuildType::Developement);
+		return BuildType & static_cast<uint8>(EWatermarkingBuildType::Development);
 	case EBuildConfiguration::Shipping:
 		return BuildType & static_cast<uint8>(EWatermarkingBuildType::Shipping);
 	case EBuildConfiguration::Test:
