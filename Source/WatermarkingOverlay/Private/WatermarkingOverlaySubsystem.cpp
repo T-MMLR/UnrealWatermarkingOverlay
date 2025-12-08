@@ -1,4 +1,4 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
+// Fill out your copyright notice in the Description page of Project Settings.
 
 
 #include "WatermarkingOverlaySubsystem.h"
@@ -38,6 +38,7 @@ void UWatermarkingOverlaySubsystem::Deinitialize()
 		UGameViewportClient::OnViewportCreated().Remove(OnViewportCreatedHandle);
 		OnViewportCreatedHandle.Reset();
 	}
+	OverlayWidgetClass = nullptr;
 
 	UE_LOG(LogWatermarkingOverlay, Display, TEXT("%hs called. Cleaned viewport delegates."), __FUNCTION__);
 }
@@ -53,8 +54,6 @@ void UWatermarkingOverlaySubsystem::SetOverlayEnabled(bool bEnabled) const
 
 bool UWatermarkingOverlaySubsystem::IsOverlayAllowed() const
 {
-	// TODO : add CVar
-
 	if (const UWatermarkingOverlaySettings *Settings{GetDefault<UWatermarkingOverlaySettings>()})
 	{
 		return UWatermarkingOverlayFunctionLibrary::IsOverlayAllowedForBuildType(Settings->Settings.AllowedConfigurations);
@@ -84,12 +83,12 @@ void UWatermarkingOverlaySubsystem::OnGameViewportClientCreated()
 				FGameViewportWidgetSlot WidgetSlot;
 				WidgetSlot.ZOrder = Settings->Settings.OverlayWidgetZOrder;
 				WidgetSlot.bAutoRemoveOnWorldRemoved = false;
-				
-				TObjectPtr<UWatermarkingOverlayWidgetBase> OverlayWidget{NewObject<UWatermarkingOverlayWidgetBase>(this, Settings->Settings.OverlayWidgetClass.Get())};
-				OverlayWidget->OnNativeDestruct.AddLambda([](UUserWidget*)
-				{
-					// Add deinit code here
-				});
+				OverlayWidgetClass = Settings->Settings.OverlayWidgetClass.LoadSynchronous();
+				TObjectPtr<UWatermarkingOverlayWidgetBase> OverlayWidget{NewObject<UWatermarkingOverlayWidgetBase>(this, OverlayWidgetClass)};
+				// OverlayWidget->OnNativeDestruct.AddLambda([](UUserWidget*)
+				// {
+				// 	// Add deinit code here
+				// });
 				OverlayWidget->SetRenderOpacity(Settings->Settings.OverlayWidgetRenderOpacityOverride);
 				// Object won't be saved
 				OverlayWidget->SetFlags(RF_Transient);
