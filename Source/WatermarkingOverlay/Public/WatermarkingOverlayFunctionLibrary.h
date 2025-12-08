@@ -74,7 +74,7 @@ public:
 	static FString GetCurrentDateTime(bool bLocal);
 
 	UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
-	static void SetOverlayEnabled(const UObject *WorldContextObject, bool bEnabled);
+	static void SetWatermarkOverlayEnabled(const UObject *WorldContextObject, bool bEnabled);
 
 public:
 	static inline const FString DEFAULT_DATETIME_FORMAT = TEXT("%Y-%m-%dT%H:%M:%S");
