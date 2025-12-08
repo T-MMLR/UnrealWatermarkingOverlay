@@ -55,7 +55,7 @@ public:
 	uint8 AllowedConfigurations{static_cast<uint8>(EWatermarkingBuildType::Disabled)};
 
 	UPROPERTY(EditAnywhere, Config, meta=(ConsoleVariable="r.Watermark.StartsWithOverlayEnabled"))
-	bool bStartsWithOverlayEnabled{true};
+	bool bStartsWithOverlayEnabled{false};
 
 	/**
 	 * strftime formatting.
