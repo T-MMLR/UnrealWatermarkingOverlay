@@ -37,10 +37,10 @@ public:
 	 *
 	 * Keep this to None/nullptr to disable the overlay widget.
 	 */
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, Config)
 	TSubclassOf<UWatermarkingOverlayWidgetBase> OverlayWidgetClass{nullptr};
 
-	UPROPERTY(EditAnywhere, meta=(ClampMin="0", UIMin="0", EditCondition="OverlayWidgetClass != nullptr", EditConditionHides))
+	UPROPERTY(EditAnywhere, Config, meta=(ClampMin="0", UIMin="0", EditCondition="OverlayWidgetClass != nullptr", EditConditionHides))
 	int32 OverlayWidgetZOrder{2000};
 
 	/**
@@ -48,19 +48,19 @@ public:
 	 *
 	 * Can not be updated at runtime.
 	 */
-	UPROPERTY(EditAnywhere, meta=(ClampMin="0", ClampMax=1, UIMin="0", UIMax=1, EditCondition="OverlayWidgetClass != nullptr", EditConditionHides))
+	UPROPERTY(EditAnywhere, Config, meta=(ClampMin="0", ClampMax=1, UIMin="0", UIMax=1, EditCondition="OverlayWidgetClass != nullptr", EditConditionHides))
 	float OverlayWidgetRenderOpacityOverride{1.0f};
 
-	UPROPERTY(EditAnywhere, meta=(Bitmask, BitmaskEnum="/Script/WatermarkingOverlay.EWatermarkingBuildType"))
+	UPROPERTY(EditAnywhere, Config, meta=(Bitmask, BitmaskEnum="/Script/WatermarkingOverlay.EWatermarkingBuildType"))
 	uint8 AllowedConfigurations{static_cast<uint8>(EWatermarkingBuildType::Disabled)};
 
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, Config)
 	bool bStartsWithOverlayEnabled{true};
 
 	/**
 	 * strftime formatting.
 	 */
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, Config)
 	FString CurrentDateTimeFormat{UWatermarkingOverlayFunctionLibrary::DEFAULT_DATETIME_FORMAT};
 };
 
