@@ -1,4 +1,4 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
+// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
@@ -38,7 +38,7 @@ public:
 	 * Keep this to None/nullptr to disable the overlay widget.
 	 */
 	UPROPERTY(EditAnywhere, Config)
-	TSubclassOf<UWatermarkingOverlayWidgetBase> OverlayWidgetClass{nullptr};
+	TSoftClassPtr<UWatermarkingOverlayWidgetBase> OverlayWidgetClass{nullptr};
 
 	UPROPERTY(EditAnywhere, Config, meta=(ClampMin="0", UIMin="0", EditCondition="OverlayWidgetClass != nullptr", EditConditionHides))
 	int32 OverlayWidgetZOrder{2000};
@@ -54,7 +54,7 @@ public:
 	UPROPERTY(EditAnywhere, Config, meta=(Bitmask, BitmaskEnum="/Script/WatermarkingOverlay.EWatermarkingBuildType"))
 	uint8 AllowedConfigurations{static_cast<uint8>(EWatermarkingBuildType::Disabled)};
 
-	UPROPERTY(EditAnywhere, Config)
+	UPROPERTY(EditAnywhere, Config, meta=(ConsoleVariable="r.Watermark.StartsWithOverlayEnabled"))
 	bool bStartsWithOverlayEnabled{true};
 
 	/**
