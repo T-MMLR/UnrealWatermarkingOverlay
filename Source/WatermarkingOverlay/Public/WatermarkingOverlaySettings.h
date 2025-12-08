@@ -32,7 +32,7 @@ public:
 	/**
 	 * Specify the UUserWidget class of the overlay widget that will be added to the game viewport client.
 	 * You are free to use any UUserWidget derived class.
-	 * If you want to benefit from some boilerplate setup and useful Blueprint-exposed methods, create a Widget$
+	 * If you want to benefit from some boilerplate setup and useful Blueprint-exposed methods, create a Widget
 	 * Blueprint deriving from UWatermarkingOverlayWidgetBase.
 	 *
 	 * Keep this to None/nullptr to disable the overlay widget.
@@ -48,7 +48,7 @@ public:
 	 *
 	 * Can not be updated at runtime.
 	 */
-	UPROPERTY(EditAnywhere, Config, meta=(ClampMin="0", ClampMax=1, UIMin="0", UIMax=1, EditCondition="OverlayWidgetClass != nullptr", EditConditionHides))
+	UPROPERTY(EditAnywhere, Config, meta=(ClampMin="0", ClampMax=1, UIMin="0", UIMax=1, EditCondition="!OverlayWidgetClass.IsNull()", EditConditionHides))
 	float OverlayWidgetRenderOpacityOverride{1.0f};
 
 	UPROPERTY(EditAnywhere, Config, meta=(Bitmask, BitmaskEnum="/Script/WatermarkingOverlay.EWatermarkingBuildType"))
