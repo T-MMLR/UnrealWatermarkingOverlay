@@ -231,7 +231,7 @@ FString UWatermarkingOverlayFunctionLibrary::GetCurrentDateTime(bool bLocal)
 	}
 }
 
-void UWatermarkingOverlayFunctionLibrary::SetOverlayEnabled(const UObject *WorldContextObject, bool bEnabled)
+void UWatermarkingOverlayFunctionLibrary::SetWatermarkOverlayEnabled(const UObject *WorldContextObject, bool bEnabled)
 {
 	if (const UWorld *const World{GEngine->GetWorldFromContextObject(WorldContextObject, EGetWorldErrorMode::LogAndReturnNull)})
 	{
