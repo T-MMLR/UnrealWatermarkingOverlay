@@ -78,7 +78,7 @@ void UWatermarkingOverlaySubsystem::OnGameViewportClientCreated()
 				CurrentOverlayWidget.Reset();
 			}
 			
-			if (Settings->Settings.OverlayWidgetClass)
+			if (!Settings->Settings.OverlayWidgetClass.IsNull())
 			{
 				FGameViewportWidgetSlot WidgetSlot;
 				WidgetSlot.ZOrder = Settings->Settings.OverlayWidgetZOrder;
