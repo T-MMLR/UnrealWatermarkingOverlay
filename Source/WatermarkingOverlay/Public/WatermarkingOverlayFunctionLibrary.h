@@ -65,7 +65,7 @@ public:
 	static FString GetHostUsername();
 	
 	UFUNCTION(BlueprintCallable)
-	static FString GetComputerName();
+	static FString GetComputerLocalName();
 
 	UFUNCTION(BlueprintCallable)
 	static bool IsOverlayAllowedForBuildType(uint8 BuildType);
