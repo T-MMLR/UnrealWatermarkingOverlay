@@ -184,7 +184,7 @@ FString UWatermarkingOverlayFunctionLibrary::GetHostUsername()
 	return FPlatformProcess::UserName();
 }
 
-FString UWatermarkingOverlayFunctionLibrary::GetComputerName()
+FString UWatermarkingOverlayFunctionLibrary::GetComputerLocalName()
 {
 	return FPlatformProcess::ComputerName();
 }
