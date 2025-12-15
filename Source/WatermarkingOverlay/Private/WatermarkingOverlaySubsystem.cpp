@@ -103,8 +103,12 @@ void UWatermarkingOverlaySubsystem::OnGameViewportClientCreated()
 				}
 				else
 				{
+					bool bEnableWatermark = Settings->Settings.bStartsWithOverlayEnabled;
+#if !UE_BUILD_SHIPPING
+					bEnableWatermark |= FParse::Param(FCommandLine::Get(), TEXT("watermark"));
+#endif
 					CurrentOverlayWidget = OverlayWidget;
-					SetOverlayEnabled(Settings->Settings.bStartsWithOverlayEnabled);
+					SetOverlayEnabled(bEnableWatermark);
 				}
 			}
 			else
